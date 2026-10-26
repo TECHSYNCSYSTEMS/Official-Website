@@ -253,7 +253,7 @@ textarea {
   }
 
   .site-nav {
-    display: none;
+    display: flex;
     position: absolute;
     right: 4%;
     top: 66px;
@@ -266,6 +266,15 @@ textarea {
     min-width: 220px;
   }
 
-  .site-nav.open { display: flex; }
-  .menu-toggle { display: inline-block; }
+  .nav-ready .site-nav { display: none; }
+  .nav-ready .site-nav.open { display: flex; }
+  .nav-ready .menu-toggle { display: inline-block; }
 }
+
+.honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+#contact-note { font-size: .875rem; color: var(--muted); margin: 0; }
+#contact-status { margin: 0; overflow-wrap: anywhere; }
+#contact-status[data-state="error"] { color: #970c22; }
+#contact-status[data-state="success"] { color: #176438; }
+:focus-visible { outline: 3px solid #176438; outline-offset: 3px; }
